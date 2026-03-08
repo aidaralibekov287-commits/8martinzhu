@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Инжу апайға құттықтау</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#ffb6c1,#ffe4ec,#fff);
+text-align:center;
+overflow:hidden;
+}
+
+.page{
+display:none;
+padding:100px 20px;
+}
+
+.active{
+display:block;
+}
+
+h1{
+font-size:42px;
+color:#d6336c;
+}
+
+p{
+font-size:20px;
+max-width:700px;
+margin:auto;
+line-height:1.6;
+}
+
+button{
+margin-top:30px;
+padding:15px 30px;
+font-size:18px;
+border:none;
+border-radius:15px;
+background:#ff4d88;
+color:white;
+cursor:pointer;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+.flower, .heart{
+position:absolute;
+top:-50px;
+font-size:25px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh);
+}
+}
+
+#gameArea{
+position:relative;
+height:400px;
+margin-top:40px;
+}
+
+.flowerGame{
+position:absolute;
+font-size:35px;
+cursor:pointer;
+animation:float 4s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+50%{transform:translateY(-40px);}
+100%{transform:translateY(0);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="anim"></div>
+
+<!-- 1 бет -->
+<div id="p1" class="page active">
+
+<h1>🌸 Құрметті Инжу апай!</h1>
+
+<p>
+Сізді 8 наурыз мерекесімен шын жүректен құттықтаймын!
+Бұл кішкентай сайт сізге арнайы жасалды.
+
+Сіз бізге тек білім беріп қана қоймай,
+әрқашан қолдап, жақсы сөз айтып,
+дұрыс жолды көрсетіп жүресіз.
+
+Сіздің сабағыңыз әрдайым қызықты өтеді.
+Сіздің шыдамдылығыңыз бен мейірімділігіңіз
+біз үшін үлкен үлгі.
+
+Сізге зор денсаулық, бақыт,
+және өміріңізде тек жақсылық тілеймін!
+</p>
+
+<button onclick="next(2)">Келесі ➜</button>
+
+</div>
+
+<!-- 2 бет -->
+
+<div id="p2" class="page">
+
+<h1>🌷 Сізге үлкен рахмет!</h1>
+
+<p>
+Инжу апай, сіздің еңбегіңіз өте үлкен.
+Сіз бізге тек пән үйретіп қана қоймай,
+өмірде дұрыс болуды, еңбек етуді,
+және мақсатқа жетуді де үйретесіз.
+
+Біз сіздің сабағыңызды жақсы көреміз
+және сіз біз үшін ерекше мұғалімсіз.
+
+Сізге әрқашан қуаныш,
+жақсылық және көп бақыт тілейміз!
+</p>
+
+<button onclick="next(3)">Кішкентай ойын ➜</button>
+
+</div>
+
+<!-- 3 бет -->
+
+<div id="p3" class="page">
+
+<h1>🎮 Мини ойын</h1>
+
+<p>Сиқырлы гүлді тауып көріңіз!</p>
+
+<button onclick="game(1)">🌸</button>
+<button onclick="game(2)">🌷</button>
+<button onclick="game(3)">🌼</button>
+
+<br>
+
+<button onclick="next(4)">Соңғы сыйлық ➜</button>
+
+</div>
+
+<!-- 4 бет -->
+
+<div id="p4" class="page">
+
+<h1>🌸 Гүлдерді жинаңыз</h1>
+
+<p>9 гүл жинаңыз</p>
+
+<h2 id="count">0 / 9</h2>
+
+<div id="gameArea"></div>
+
+</div>
+
+<script>
+
+function next(n){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById("p"+n).classList.add("active");
+}
+
+function game(x){
+
+if(x==3){
+alert("Дұрыс! 🌸 Инжу апай — ең керемет мұғалім!");
+}else{
+alert("Тағы байқап көріңіз 😊");
+}
+
+}
+
+function createAnim(){
+
+for(let i=0;i<25;i++){
+
+let el=document.createElement("div");
+
+if(Math.random()>0.5){
+el.className="flower";
+el.innerHTML="🌸";
+}else{
+el.className="heart";
+el.innerHTML="💗";
+}
+
+el.style.left=Math.random()*100+"vw";
+el.style.animationDuration=(5+Math.random()*6)+"s";
+
+document.getElementById("anim").appendChild(el);
+
+}
+
+}
+
+createAnim();
+
+let flowers=0;
+
+function spawnFlower(){
+
+let f=document.createElement("div");
+f.className="flowerGame";
+f.innerHTML="🌸";
+
+f.style.left=Math.random()*90+"%";
+f.style.top=Math.random()*80+"%";
+
+f.onclick=function(){
+
+flowers++;
+
+document.getElementById("count").innerText=flowers+" / 9";
+
+f.remove();
+
+if(flowers==9){
+
+alert("💐 Бұл менің сізге деген букетім, Инжу апай! 8 наурыз құтты болсын!");
+
+}else{
+
+spawnFlower();
+
+}
+
+};
+
+document.getElementById("gameArea").appendChild(f);
+
+}
+
+for(let i=0;i<3;i++){
+spawnFlower();
+}
+
+</script>
+
+</body>
+</html>
